@@ -55,7 +55,7 @@
 //     return 0;
 // }
 
-// Maximum row sum n 2d array
+// Maximum row sum in 2d array
 // #include<iostream>
 // using namespace std;
 // int main(){
@@ -64,10 +64,10 @@
 //     int matrix[3][3] = {{1,2,3}, {4,5,1}, {7,6,-1}};
 
     // max row sum
-    // int rowSum = INT16_MIN;
+    // int rowSum = INT16_MIN; // assigning minimum possible value to it,
     // for (int i = 0; i < rows; i++)
     // {
-    //     int rowsum = 0;
+    //     int rowsum = 0; // so that after every iteration when it comes to new row, sum becomes 0
     //     for (int j = 0; j < columns; j++)
     //     {
     //        rowsum = rowsum+matrix[i][j];
@@ -149,6 +149,9 @@
 
 
 // rows and columns are sorted and i have to find target
+/*  Every row is sorted.
+    Every column is sorted.
+    But the entire matrix might not follow 1D sorted ordering.*/
 // #include<iostream>
 // using namespace std;
 // int main(){
@@ -176,6 +179,9 @@
 
 
 // this is the optimal solution having tc of O(N)
+/*  Every row is sorted.
+    Every column is sorted.
+    But the entire matrix might not follow 1D sorted ordering.*/
 // int target = 45;
 // int rows = 0, col = n-1;
 // while(rows<n && col>=0){
@@ -196,13 +202,15 @@
 // }
 
 // search in a 2d matrix (non square)
-#include<iostream>
-using namespace std;
-int main(){
-    int m = 3, n = 4;
-    int arr[m][n] = {{1,3,5,7}, {10,11,16,20}, {23,30,34,60}};
-    int target = 34;
-    // brute force approach, tc of O(M X N)
+/*  Every row is sorted.
+     First element of each row is greater than the last element of the previous row.*/
+// #include<iostream>
+// using namespace std;
+// int main(){
+//     int m = 3, n = 4;
+//     int arr[m][n] = {{1,3,5,7}, {10,11,16,20}, {23,30,34,60}};
+//     int target = 34;
+    // brute force approach, tc of O(M X N) same as linear search
     // for (int i = 0; i < m; i++)
     // {
     //     for (int j = 0; j < n; j++)
@@ -217,10 +225,41 @@ int main(){
     // cout<<"-1";
 
 // optimal solution
+// we use binary search,
+// first we will calcualte mid row
+//  O(logm+logn)
+// int startRow = 0, endRow = m-1;
+// while(startRow<=endRow){
+//     int st = 0, end = n-1;
+    
+//     int midRow = startRow+(endRow-startRow)/2;
+//     if(target>=arr[midRow][0]&& target<=arr[midRow][n-1]){
+//         while(st<=end){
+//             int mid = st+(end-st)/2;
+//             if(target<arr[midRow][mid]){
+//                 end = mid -1;
+//             }
+//             else if(target>arr[midRow][mid]){
+//                 st = mid+1;
+//             }
+//             else{
+//                 cout<<midRow<<" "<<mid;
+//                 return 0;
+//             }
+//         }
+//         cout<<"-1";
+//         return 0;
+//     }
+//     else if(target<=arr[midRow][0]){
+//         endRow =  midRow-1;
+//     }
+//     else{
+//         startRow = midRow+1;
+//     }
+    
+// }
+// cout<<"-1";
 
+//     return 0;
+// }
 
-
-
-
-    return 0;
-}
