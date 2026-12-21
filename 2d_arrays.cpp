@@ -263,3 +263,77 @@
 //     return 0;
 // }
 
+// Search in a 2d matrix
+/* In this rows as well as columns are sorted in ascending order
+  Also in this q, it is not mentioned that the new element of any next row will be greater than
+  the last element of previous row,
+  so the previous approach will not work here*/
+// #include<iostream>
+// using namespace std;
+// int main(){
+//     int m = 5, n = 5;
+//     int matrix[m][n] = {{1,4,7,11,15}, {2,5,8,12,19}, {3,6,9,16,22}, {10,13,14,17,24}, {18,21,23,26,30}};
+//     int target = 5;
+//     int row = 0, column = n-1;
+//     while(row<m && column>=0){
+//         if(target==matrix[row][column]){
+//             cout<<row<<" "<<column;
+//            return 0;
+//         }
+//         else if(target< matrix[row][column]){   
+//             column--;
+//         }
+//         else{
+//             row++;
+//         }
+
+//     }
+//     cout<<"-1";
+//     return 0;
+
+
+// }
+
+// Spiral matrix
+#include<iostream>
+using namespace std;
+int main(){
+    int m = 4, n = 4;
+    int srow = 0, scol = 0;
+    int erow = m-1, ecol = n-1;
+    int matrix[4][4] = {{1,2,3,4}, {5,6,7,8}, {9,10,11,12}, {13,14,15,16}};
+    while(srow<=erow && scol<=ecol){// = helps when matrix is odd,so that middle values are also taken
+        //top
+        for(int j = scol; j<=ecol; j++){
+            cout<<matrix[srow][j]<<" ";
+        }
+
+        //right
+        for (int i = srow+1; i <=erow; i++)
+        {
+           cout<<matrix[i][ecol]<<" ";
+        }
+
+        //bottom
+        for (int j = ecol-1; j >= scol; j--){
+        if(srow==erow){
+            break;
+        }
+        
+            cout<<matrix[erow][j]<<" ";
+        }
+
+        //left
+        for (int i = erow-1; i >= srow; i--)
+        {
+            if(scol==ecol){
+                break;
+            }
+           cout<<matrix[i][scol]<<" ";
+        }
+        srow++, erow--, scol++, ecol--;
+        
+    }
+
+    return 0;
+}
